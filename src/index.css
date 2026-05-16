@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-gold: #C5A059;
+  --color-brand-charcoal: #2C2C2C;
+  --color-brand-warm-white: #FAFAFA;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-warm-white text-brand-charcoal font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.ken-burns {
+  animation: ken-burns 20s ease infinite alternate;
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.markdown-body {
+  @apply max-w-none;
+}
+
+/* Custom scrollbar for brand consistency */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-warm-white;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-gold/30 hover:bg-brand-gold/50 rounded-full transition-colors;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  @apply outline-none ring-2 ring-brand-gold ring-offset-2;
+}
